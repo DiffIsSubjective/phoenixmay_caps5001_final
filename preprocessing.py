@@ -44,8 +44,6 @@ def keyword_dropper (df: pd.DataFrame, key: list):
     # Returns df with dropped columns
     return df.drop(columns=cols_to_drop)
 
-
-
 # STEP 1: clean up null values
 
 def null_checker (df: pd.DataFrame):
@@ -58,8 +56,6 @@ def null_checker (df: pd.DataFrame):
     """
     null_vals = df.isna().sum().sum()
     return f"Total null values: {null_vals}"
-
-
 
 # STEP 2: cleaning data
 
@@ -162,7 +158,6 @@ def remove_outliers(df: pd.DataFrame, col: str):
 
     return df
 
-
 # STEP 3: One-Hot Encoding
 
 def onehot (df: pd.DataFrame, col: str):
@@ -178,10 +173,8 @@ def onehot (df: pd.DataFrame, col: str):
 
     return hot
 
-
 # STEP 4: Convert cat to num
 # No other categorical columns to convert.
-
 
 # STEP 5: Standardization / Normalization
 
@@ -212,14 +205,12 @@ def standardize (df: pd.DataFrame):
 
     return st_df
 
-
 # STEP 6: Deal with Multicollinearity
 
 # All of the "totals" columns are just calculated
 # with the population and rates, as confirmed by
 # the website this dataset came from. So they will
 # all be dropped to avoid redundancy/multicollinearity.
-
 
 # FINAL STEP: Bringing it all together
 
